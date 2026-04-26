@@ -16,7 +16,9 @@
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-white dark:bg-gray-900">
-            <livewire:layout.navigation />
+            @if (!request()->routeIs('profile'))
+                <livewire:layout.navigation />
+            @endif
 
             <!-- Page Heading -->
             @if (isset($header))

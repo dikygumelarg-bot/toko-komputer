@@ -35,7 +35,7 @@ new #[Layout('layouts.guest')] class extends Component
         $this->redirect(route('login', absolute: false), navigate: true);
     }
 }; ?>
-
+ 
 <div>
     <form wire:submit="register">
         <!-- Name -->
@@ -83,6 +83,10 @@ new #[Layout('layouts.guest')] class extends Component
             <x-primary-button class="ms-4">
                 {{ __('Register') }}
             </x-primary-button>
+
+           
+    {{-- isi form register kamu --}}
+
         </div>
     </form>
 </div>

@@ -18,7 +18,7 @@
           </div>
         </div>
 
-        <a href="{{route('index')}}" class="top-link">← Kembali</a>
+        <a href="{{route('users.index')}}" class="top-link">← Kembali</a>
       </div>
     </div>
   </header>
@@ -32,7 +32,9 @@
         </p>
       </div>
 
-      <form id="checkoutForm">
+      <form action="{{route('chekout.store')}}" method="POST" id="checkoutForm">
+        @csrf
+        <input type="hidden" name="product_id" value="{{ $produk->id }}">
         <div class="checkout-grid">
           <div>
             <div class="card">
@@ -97,8 +99,8 @@
               <div class="card-body">
                 <div class="form-grid">
                   <div class="form-group">
-                    <label for="customer_name">Nama Lengkap</label>
-                    <input type="text" id="customer_name" name="customer_name" placeholder="Masukkan nama lengkap">
+                    <label for="customer_nama">Nama Lengkap</label>
+                    <input type="text" id="customer_name" name="customer_nama" placeholder="Masukkan nama lengkap">
                   </div>
 
                   <div class="form-group">
@@ -108,12 +110,12 @@
 
                   <div class="form-group">
                     <label for="customer_phone">Nomor HP / WhatsApp</label>
-                    <input type="text" id="customer_phone" name="customer_phone" placeholder="Contoh: 081234567890">
+                    <input type="text" id="customer_phone" name="customer_nomor" placeholder="Contoh: 081234567890">
                   </div>
 
                   <div class="form-group full">
                     <label for="customer_address">Alamat Lengkap</label>
-                    <textarea id="customer_address" name="customer_address" placeholder="Masukkan alamat lengkap pengiriman"></textarea>
+                    <textarea id="customer_address" name="customer_alamat" placeholder="Masukkan alamat lengkap pengiriman"></textarea>
                   </div>
 
                   
@@ -151,7 +153,7 @@
                   <div>
                     <span>Total Pembayaran</span>
                   </div>
-                  <strong id="summaryTotal">Rp {{ number_format($produk->harga * old('qty', 1), 0, ',', '.') }}</strong>
+                  <strong  id="summaryTotal">Rp {{ number_format($produk->harga * old('qty', 1), 0, ',', '.') }}</strong>
                 </div>
 
                 <div class="secure-note">
@@ -217,11 +219,11 @@
 
     qtyInput.addEventListener('input', updateSummary);
 
-    document.getElementById('checkoutForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      alert('Checkout berhasil diproses (demo tampilan).');
-    });
-    updateSummary();
+    // document.getElementById('checkoutForm').addEventListener('submit', function (e) {
+    //   e.preventDefault();
+    //   alert('Checkout berhasil diproses (demo tampilan).');
+    // });
+    // updateSummary();
   </script>
 </body>
 </html>

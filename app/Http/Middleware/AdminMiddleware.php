@@ -7,14 +7,14 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class AdminMiddleware
-{
-    public function handle(Request $request, Closure $next)
-    {
-       if (!Auth::check() || Auth::user()->role !== 'admin') {
-    abort(403);
-}
+// class AdminMiddleware
+// {
+//     public function handle(Request $request, Closure $next)
+//     {
+//        if (!Auth::check() || Auth::user()->role !== 'admin') {
+//     abort(403);
+// }
 
-        return $next($request);
-    }
-}
+//         return $next($request);
+//     }
+// }

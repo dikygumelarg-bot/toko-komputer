@@ -29,30 +29,30 @@ class ChekoutController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-     public function store(Request $request, Products $product)
+     public function store(Request $request)
     {
         $validated = $request->validate([
-            'customer_name'    => 'required|string|max:100',
+            'product_id'       => 'required|exists:products,id',
+            'customer_nama'    => 'required|string|max:100',
+            'customer_nomor'   => 'required|string|max:20',
             'customer_email'   => 'required|email|max:100',
-            'customer_phone'   => 'required|string|max:20',
-            'customer_address' => 'required|string|max:255',
+            'customer_alamat'  => 'required|string|max:255',
             'qty'              => 'required|integer|min:1',
-            'notes'            => 'nullable|string|max:500',
         ]);
 
+        $product = Products::findOrFail($validated['product_id']);
         $qty = (int) $validated['qty'];
         $price = (int) $product->harga;
         $total = $price * $qty;
 
         $order = Order::create([
             'user_id'          => Auth::id(),
-            'customer_name'    => $validated['customer_name'],
+            'customer_nama'    => $validated['customer_nama'],
+            'customer_nomor'   => $validated['customer_nomor'],
             'customer_email'   => $validated['customer_email'],
-            'customer_phone'   => $validated['customer_phone'],
-            'customer_address' => $validated['customer_address'],
-            'total_price'      => $total,
+            'customer_alamat'  => $validated['customer_alamat'],
+            'total_harga'      => $total,
             'status'           => 'pending',
-           
         ]);
 
         OrderItem::create([
@@ -62,7 +62,7 @@ class ChekoutController extends Controller
             'price'      => $price,
         ]);
 
-        return redirect()->route('checkout.show', $product->id)
+        return redirect()->route('chekout.show', $product->id)
             ->with('success', 'Pesanan berhasil dibuat.');
     }
 

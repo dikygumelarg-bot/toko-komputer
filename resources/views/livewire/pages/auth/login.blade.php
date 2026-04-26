@@ -21,11 +21,11 @@ new #[Layout('layouts.guest')] class extends Component
         Session::regenerate();
 
       if (auth()->user()->role === 'admin') {
-    $this->redirectIntended(route('dashboard', absolute: false), navigate: true);
+    $this->redirect(route('dashboard'), navigate: true);
 } else {
-    $this->redirectIntended(route('users.index', absolute: false), navigate: true);
+    $this->redirect(route('users.index'), navigate: true);
 }
-    }
+}
 }; ?>
 
 <div>

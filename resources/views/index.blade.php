@@ -41,9 +41,43 @@
             <span class="cart-badge">0</span>
           </button>
 
-          <button class="nav-icon" aria-label="Akun">
-            👤
-          </button>
+          <div class="profile-dropdown" id="profileDropdown">
+            <button class="nav-icon" aria-label="Akun" id="profileToggle">
+              👤
+            </button>
+            <div class="dropdown-menu" id="dropdownMenu">
+              @auth
+                <div class="dropdown-header">
+                  <span class="dropdown-avatar">👤</span>
+                  <div class="dropdown-user-info">
+                    <strong>{{ Auth::user()->name }}</strong>
+                    <span>{{ Auth::user()->email }}</span>
+                  </div>
+                </div>
+                <div class="dropdown-divider"></div>
+                <a href="{{ route('profile') }}" class="dropdown-item">
+                  <span class="dropdown-icon">⚙️</span>
+                  Profil Saya
+                </a>
+                <form method="POST" action="{{ route('logout') }}">
+                  @csrf
+                  <button type="submit" class="dropdown-item dropdown-logout">
+                    <span class="dropdown-icon">🚪</span>
+                    Logout
+                  </button>
+                </form>
+              @else
+                <a href="{{ route('login') }}" class="dropdown-item">
+                  <span class="dropdown-icon">🔑</span>
+                  Login
+                </a>
+                <a href="{{ route('register') }}" class="dropdown-item">
+                  <span class="dropdown-icon">📝</span>
+                  Daftar
+                </a>
+              @endauth
+            </div>
+          </div>
         </div>
 
         <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
@@ -485,13 +519,26 @@
       updateSlider();
     }, 5000);
 
-    // smooth close menu on click
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', function () {
-        navLinks.classList.remove('show');
-        navActions.classList.remove('show');
-      });
+    // profile dropdown toggle
+    const profileToggle = document.getElementById('profileToggle');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const profileDropdown = document.getElementById('profileDropdown');
+
+    profileToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      dropdownMenu.classList.toggle('show');
+      profileToggle.classList.toggle('active');
     });
+
+    document.addEventListener('click', function (e) {
+      if (!profileDropdown.contains(e.target)) {
+        dropdownMenu.classList.remove('show');
+        profileToggle.classList.remove('active');
+      }
+    });
+
+    // smooth close menu on click
+    
   </script>
 </body>
 </html>
